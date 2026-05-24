@@ -11,7 +11,6 @@ from __future__ import annotations
 import json
 import logging
 import re
-from typing import Optional
 
 from email_tagger.models import Branza, Intencja, Rola, TagResult
 from email_tagger.providers.base import BaseProvider
@@ -24,9 +23,13 @@ PROMPT_SYSTEM = """Jesteś asystentem do klasyfikacji kontaktów biznesowych.
 Odpowiedz TYLKO JSON-em w formacie:
 {"branza": "...", "rola": "...", "intencja": "...", "pewnosc": 0.0}
 
-branza: e-commerce | saas | fintech | agencja | produkcja | edukacja | zdrowie | nieruchomosci | consulting | it_tech | media | nonprofit | handel | inne
-rola: founder | c_level | dyrektor | marketing | sprzedaz | it | hr | operacje | administracja | inne_rola
-intencja: potencjalny_klient | aktywny_prospect | partner | zimny_lead | inwestor | media_kontakt | rekruter | nieokreslona
+branza: e-commerce | saas | fintech | agencja | produkcja
+  | edukacja | zdrowie | nieruchomosci | consulting | it_tech
+  | media | nonprofit | handel | inne
+rola: founder | c_level | dyrektor | marketing | sprzedaz
+  | it | hr | operacje | administracja | inne_rola
+intencja: potencjalny_klient | aktywny_prospect | partner
+  | zimny_lead | inwestor | media_kontakt | rekruter | nieokreslona
 pewnosc: liczba 0.0-1.0"""
 
 

@@ -8,9 +8,8 @@ przechodzą przez redaktor który stosuje politykę prywatności.
 from __future__ import annotations
 
 import hashlib
-from typing import Any, Optional
+from typing import Any
 
-from email_tagger.models import ContactRecord
 from email_tagger.privacy import PrivacyPolicy, maskuj_pii
 from email_tagger.privacy import wykryj_pii as wykryj_pii_w_tekscie
 

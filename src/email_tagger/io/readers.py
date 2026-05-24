@@ -4,10 +4,8 @@ email_tagger.io.readers — Wczytywanie danych wejściowych.
 
 from __future__ import annotations
 
-import csv
 import logging
 from pathlib import Path
-from typing import Any, Optional
 
 import pandas as pd
 

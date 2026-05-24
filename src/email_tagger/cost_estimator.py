@@ -7,11 +7,9 @@ Pozwala użytkownikowi przewidzieć koszt zanim wyda pieniądze.
 from __future__ import annotations
 
 import math
-from typing import Optional
 
 from email_tagger.providers.base import BaseProvider
 from email_tagger.types import CostEstimate
-
 
 # Szacunkowa liczba tokenów na znak dla różnych modeli
 _TOKENY_NA_ZNAK = 0.35  # ~3.5 znaka na token

@@ -7,8 +7,6 @@ metryki. To co klient dostaje po zakończeniu.
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 
 from email_tagger.io.writers import zapisz_blendy_csv, zapisz_csv, zapisz_json

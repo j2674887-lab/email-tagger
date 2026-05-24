@@ -6,7 +6,7 @@ Umożliwia tworzenie własnych profili przez użytkownika (config-first).
 
 from __future__ import annotations
 
-from email_tagger.privacy import PrivacyPolicy, pobierz_profil
+from email_tagger.privacy import pobierz_profil
 from email_tagger.types import PrivacyProfile
 
 

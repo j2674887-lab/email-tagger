@@ -12,8 +12,6 @@ from typing import Any, Optional
 
 import pandas as pd
 
-from email_tagger.models import RunReport
-
 logger = logging.getLogger(__name__)
 
 

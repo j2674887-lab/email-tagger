@@ -23,9 +23,7 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
-import time
 from pathlib import Path
-from typing import Any, Optional
 
 from rich.console import Console
 from rich.panel import Panel
@@ -45,7 +43,7 @@ from email_tagger.cost_estimator import oszacuj_koszt
 from email_tagger.io.artifacts import generuj_artefakty
 from email_tagger.io.readers import wczytaj_csv
 from email_tagger.metrics import RunMetrics
-from email_tagger.privacy.policies import opis_profilu, profile_dostepne
+from email_tagger.privacy.policies import opis_profilu
 from email_tagger.providers.factory import stworz_provider
 from email_tagger.types import ArtifactPaths, PrivacyProfile
 
@@ -172,7 +170,8 @@ def komenda_classify(args: argparse.Namespace) -> None:
     estymata = oszacuj_koszt(provider, len(df) - start_indeks, batch_size)
     console.print(Panel(
         f"Szacowany koszt: [bold]${estymata.estimated_cost_usd:.6f}[/bold]\n"
-        f"Tokeny input: ~{estymata.estimated_input_tokens:,} | output: ~{estymata.estimated_output_tokens:,}\n"
+        f"Tokeny input: ~{estymata.estimated_input_tokens:,}"
+        f" | output: ~{estymata.estimated_output_tokens:,}\n"
         f"Batchy: {estymata.estimated_batches} (po {batch_size})",
         title="💰 Kosztorys",
         border_style="green",
@@ -410,12 +409,25 @@ Przykłady:
     p_classify.add_argument("-o", "--output", required=True, help="Ścieżka wyjściowa CSV")
     p_classify.add_argument("-b", "--batch", type=int, default=10, help="Rozmiar batcha")
     p_classify.add_argument("-m", "--model", default="gpt-4o-mini", help="Model AI")
-    p_classify.add_argument("--provider", default="openai", choices=["openai", "local"], help="Provider AI")
-    p_classify.add_argument("--privacy", default="cloud-minimized", choices=["strict-local", "cloud-minimized", "enterprise"], help="Profil prywatności")
-    p_classify.add_argument("--budzet", type=float, default=0.0, help="Max koszt w USD (0 = brak limitu)")
+    p_classify.add_argument(
+        "--provider", default="openai",
+        choices=["openai", "local"], help="Provider AI",
+    )
+    p_classify.add_argument(
+        "--privacy", default="cloud-minimized",
+        choices=["strict-local", "cloud-minimized", "enterprise"],
+        help="Profil prywatności",
+    )
+    p_classify.add_argument(
+        "--budzet", type=float, default=0.0,
+        help="Max koszt w USD (0 = brak limitu)",
+    )
     p_classify.add_argument("--resume", action="store_true", help="Wznów przerwany run")
     p_classify.add_argument("--no-cache", action="store_true", help="Wyłącz cache")
-    p_classify.add_argument("--keep-checkpoint", action="store_true", help="Nie usuwaj checkpointu po sukcesie")
+    p_classify.add_argument(
+        "--keep-checkpoint", action="store_true",
+        help="Nie usuwaj checkpointu po sukcesie",
+    )
     p_classify.add_argument("-y", "--yes", action="store_true", help="Automatycznie potwierdź")
 
     # --- validate ---
@@ -427,13 +439,21 @@ Przykłady:
     p_samp.add_argument("-i", "--input", required=True, help="Ścieżka do CSV")
     p_samp.add_argument("--size", type=int, default=5, help="Liczba kontaktów do testu")
     p_samp.add_argument("-m", "--model", default="gpt-4o-mini", help="Model AI")
-    p_samp.add_argument("--privacy", default="cloud-minimized", choices=["strict-local", "cloud-minimized", "enterprise"], help="Profil prywatności")
+    p_samp.add_argument(
+        "--privacy", default="cloud-minimized",
+        choices=["strict-local", "cloud-minimized", "enterprise"],
+        help="Profil prywatności",
+    )
 
     # --- estimate ---
     p_est = sub.add_parser("estimate", help="Szacuj koszt bez wykonywania")
     p_est.add_argument("-i", "--input", required=True, help="Ścieżka do CSV")
     p_est.add_argument("-m", "--model", default="gpt-4o-mini", help="Model AI")
-    p_est.add_argument("--privacy", default="cloud-minimized", choices=["strict-local", "cloud-minimized", "enterprise"], help="Profil prywatności")
+    p_est.add_argument(
+        "--privacy", default="cloud-minimized",
+        choices=["strict-local", "cloud-minimized", "enterprise"],
+        help="Profil prywatności",
+    )
     p_est.add_argument("-b", "--batch", type=int, default=10, help="Rozmiar batcha")
 
     # --- cache ---

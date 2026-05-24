@@ -98,9 +98,9 @@ class ContactClassifier:
         start = time.time()
         try:
             wynik: TagResult = self.provider.klasyfikuj(dane_dla_ai)
-            czas_api = (time.time() - start) * 1000
+            (time.time() - start) * 1000
         except Exception as e:
-            czas_api = (time.time() - start) * 1000
+            (time.time() - start) * 1000
             logger.error("Błąd klasyfikacji %s: %s", email, str(e)[:100])
             return ClassifiedContact(
                 email=email,

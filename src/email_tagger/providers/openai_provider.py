@@ -24,9 +24,13 @@ logger = logging.getLogger(__name__)
 PROMPT_SYSTEM = """Jesteś asystentem do klasyfikacji kontaktów biznesowych.
 
 Przeanalizuj dane kontaktu i zwróć JSON z polami:
-- branza: jedna z: e-commerce, saas, fintech, agencja, produkcja, edukacja, zdrowie, nieruchomosci, consulting, it_tech, media, nonprofit, handel, inne
-- rola: jedna z: founder, c_level, dyrektor, marketing, sprzedaz, it, hr, operacje, administracja, inne_rola
-- intencja: jedna z: potencjalny_klient, aktywny_prospect, partner, zimny_lead, inwestor, media_kontakt, rekruter, nieokreslona
+- branza: e-commerce | saas | fintech | agencja | produkcja
+  | edukacja | zdrowie | nieruchomosci | consulting | it_tech
+  | media | nonprofit | handel | inne
+- rola: founder | c_level | dyrektor | marketing | sprzedaz
+  | it | hr | operacje | administracja | inne_rola
+- intencja: potencjalny_klient | aktywny_prospect | partner
+  | zimny_lead | inwestor | media_kontakt | rekruter | nieokreslona
 - pewnosc: liczba 0.0-1.0 określająca pewność klasyfikacji
 
 Jeśli dane są niekompletne - użyj wartości domyślnych (inne, inne_rola, nieokreslona).

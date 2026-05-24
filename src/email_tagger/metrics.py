@@ -60,7 +60,11 @@ class RunMetrics:
             return round(self.end_time - self.start_time, 2)
         return 0.0
 
-    def dodaj_wynik(self, tagi: dict[str, Any], koszt: float = 0.0, cache_hit: bool = False) -> None:
+    def dodaj_wynik(
+        self, tagi: dict[str, Any],
+        koszt: float = 0.0,
+        cache_hit: bool = False,
+    ) -> None:
         """Dodaje pojedynczy wynik do metryk."""
         self.processed += 1
         self.total_cost_usd += koszt

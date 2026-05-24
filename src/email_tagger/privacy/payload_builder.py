@@ -7,12 +7,11 @@ zminimalizowany zestaw danych do wysłania do providera AI.
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any
 
-from email_tagger.privacy import PrivacyPolicy, pobierz_profil
+from email_tagger.privacy import pobierz_profil
 from email_tagger.privacy.redactor import redaguj_kontakt, sprawdz_bezpieczenstwo
 from email_tagger.types import PrivacyProfile
-
 
 _MAPA_POL_NA_ETYKIETY = {
     "email": "Email",

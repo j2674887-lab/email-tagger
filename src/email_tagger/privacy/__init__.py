@@ -7,13 +7,10 @@ i wymusza politykę prywatności per profil.
 
 from __future__ import annotations
 
-import hashlib
 import re
 from dataclasses import dataclass, field
-from typing import Optional
 
 from email_tagger.types import PrivacyProfile
-
 
 # =========================================================================
 # Detekcja PII — regexy dla najczęstszych wzorców

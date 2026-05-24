@@ -11,7 +11,6 @@ from email_tagger.providers.local_provider import LocalProvider
 from email_tagger.providers.openai_provider import OpenAIProvider
 from email_tagger.types import PrivacyProfile, ProviderConfig
 
-
 _KONFIGI_DOMYSLNE: dict[str, ProviderConfig] = {
     "openai": ProviderConfig(
         name="openai",
