@@ -29,3 +29,5 @@ output/
 # Build
 dist/
 *.egg-info/
+.coverage
+.git-askpass-user.sh
