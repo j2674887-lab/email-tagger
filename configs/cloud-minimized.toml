@@ -1,0 +1,25 @@
+[email_tagger]
+privacy_profile = "cloud-minimized"
+
+[email_tagger.provider]
+name = "openai"
+model = "gpt-4o-mini"
+api_key_env = "OPENAI_API_KEY"
+max_retries = 3
+timeout_seconds = 30
+max_tokens = 300
+temperature = 0.1
+
+[email_tagger.batch]
+size = 10
+max_delay = 1.0
+
+[email_tagger.safety]
+max_field_length = 300
+mask_email = true
+mask_pii_in_notes = true
+require_confirmation = true
+
+[email_tagger.cache]
+enabled = true
+ttl_days = 30

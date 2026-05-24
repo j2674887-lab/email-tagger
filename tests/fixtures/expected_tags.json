@@ -1,0 +1,14 @@
+{
+  "jan@acme.com": {
+    "branza": "saas",
+    "rola": "founder",
+    "intencja": "potencjalny_klient",
+    "pewnosc": 0.85
+  },
+  "anna@softdev.pl": {
+    "branza": "fintech",
+    "rola": "c_level",
+    "intencja": "partner",
+    "pewnosc": 0.75
+  }
+}

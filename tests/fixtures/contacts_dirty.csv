@@ -1,0 +1,8 @@
+# Fixture: CSV z brudnymi danymi do testów walidacji
+email,name,company,position
+,Empty Email,Test,Worker
+jan@acme.com,Jan,Acme,CEO
+invalid-email,No Email Format,Test,Worker
+anna@softdev.pl,Anna,SoftDev,CTO
+test@,Partial,Test,Worker
+biuro@firma.pl,Firma XYZ,,Office Manager

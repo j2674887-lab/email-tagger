@@ -1,0 +1,7 @@
+# Fixture: prosty CSV z kontaktami do testów
+email,name,company,position,notes
+jan@acme.com,Jan Kowalski,Acme Corp,CEO,Firma SaaS
+anna@softdev.pl,Anna Nowak,SoftDev S.A.,CTO,Startup fintech
+biuro@firma.xyz,,Firma XYZ,Office Manager,
+piotr@test.pl,Piotr Adamczyk,Big Corp,director of sales,
+kasia@bio.com,Katarzyna Wiśniewska,BioHealth,Marketing Manager,Firma z branży zdrowotnej

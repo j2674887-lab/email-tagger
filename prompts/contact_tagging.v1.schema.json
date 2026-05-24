@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "email-tagger/prompts/contact_tagging.v1.schema.json",
+  "title": "ContactTagResult",
+  "description": "Structured output schema dla klasyfikacji kontaktów biznesowych",
+  "type": "object",
+  "properties": {
+    "branza": {
+      "type": "string",
+      "enum": [
+        "e-commerce", "saas", "fintech", "agencja", "produkcja",
+        "edukacja", "zdrowie", "nieruchomosci", "consulting",
+        "it_tech", "media", "nonprofit", "handel", "inne"
+      ],
+      "description": "Branża kontaktu"
+    },
+    "rola": {
+      "type": "string",
+      "enum": [
+        "founder", "c_level", "dyrektor", "marketing", "sprzedaz",
+        "it", "hr", "operacje", "administracja", "inne_rola"
+      ],
+      "description": "Rola/zajmowane stanowisko"
+    },
+    "intencja": {
+      "type": "string",
+      "enum": [
+        "potencjalny_klient", "aktywny_prospect", "partner",
+        "zimny_lead", "inwestor", "media_kontakt", "rekruter",
+        "nieokreslona"
+      ],
+      "description": "Intencja kontaktu względem Twojego biznesu"
+    },
+    "pewnosc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Poziom pewności klasyfikacji (0.0 = brak danych, 1.0 = pewne)"
+    }
+  },
+  "required": ["branza", "rola", "intencja", "pewnosc"]
+}

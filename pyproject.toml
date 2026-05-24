@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "email-tagger"
+version = "0.2.0"
+description = "AI Email Contact Tagger — klasyfikacja kontaktów z kontrolą prywatności"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "email-tagger team", email = "dev@email-tagger.example"},
+]
+
+dependencies = [
+    "pydantic>=2.0",
+    "pandas>=2.0",
+    "rich>=13.0",
+    "tenacity>=8.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+openai = [
+    "openai>=1.0",
+]
+local = [
+    "llama-cpp-python>=0.2",
+]
+all = [
+    "email-tagger[openai,local]",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1",
+    "mypy>=1.0",
+]
+
+[project.scripts]
+email-tagger = "email_tagger.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["email_tagger*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

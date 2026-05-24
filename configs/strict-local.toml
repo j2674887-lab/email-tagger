@@ -1,0 +1,26 @@
+[email_tagger]
+# Profil prywatności: strict-local | cloud-minimized | enterprise
+privacy_profile = "strict-local"
+
+[email_tagger.provider]
+name = "local"
+model = "models/llama-3.2-3b-instruct-q4.gguf"
+api_key_env = ""
+max_retries = 3
+timeout_seconds = 30
+max_tokens = 300
+temperature = 0.1
+
+[email_tagger.batch]
+size = 10
+max_delay = 1.5
+
+[email_tagger.safety]
+max_field_length = 200
+mask_email = true
+mask_pii_in_notes = true
+require_confirmation = false
+
+[email_tagger.cache]
+enabled = true
+ttl_days = 30
