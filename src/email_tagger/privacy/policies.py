@@ -30,6 +30,7 @@ def profile_dostepne() -> list[dict]:
         PROFILE_ENTERPRISE,
         PROFILE_STRICT_LOCAL,
     )
+
     return [
         {
             "nazwa": p.nazwa,

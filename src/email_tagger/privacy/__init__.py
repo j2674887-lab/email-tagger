@@ -36,12 +36,14 @@ def wykryj_pii(tekst: str) -> list[dict]:
     wyniki = []
     for typ, wzorzec, _mask in _PATTERNY_PII:
         for match in re.finditer(wzorzec, tekst):
-            wyniki.append({
-                "typ": typ,
-                "wartosc": match.group(),
-                "start": match.start(),
-                "koniec": match.end(),
-            })
+            wyniki.append(
+                {
+                    "typ": typ,
+                    "wartosc": match.group(),
+                    "start": match.start(),
+                    "koniec": match.end(),
+                }
+            )
     return wyniki
 
 
@@ -55,6 +57,7 @@ def maskuj_pii(tekst: str) -> str:
 # =========================================================================
 # Polityki prywatności
 # =========================================================================
+
 
 @dataclass
 class PrivacyPolicy:
@@ -102,9 +105,19 @@ PROFILE_ENTERPRISE = PrivacyPolicy(
     nazwa="enterprise",
     opis="Pełne dane, ale z gwarancją zero-data-retention u providera.",
     dozwolone_pola=[
-        "email", "first_name", "last_name", "name",
-        "company", "position", "title", "industry",
-        "notes", "message", "website", "city", "country",
+        "email",
+        "first_name",
+        "last_name",
+        "name",
+        "company",
+        "position",
+        "title",
+        "industry",
+        "notes",
+        "message",
+        "website",
+        "city",
+        "country",
     ],
     maskuj_email=False,
     maskuj_pii_w_notatkach=True,
@@ -121,8 +134,5 @@ def pobierz_profil(profil: PrivacyProfile) -> PrivacyPolicy:
         "enterprise": PROFILE_ENTERPRISE,
     }
     if profil not in mapa:
-        raise ValueError(
-            f"Nieznany profil prywatności: {profil}. "
-            f"Dostępne: {', '.join(mapa.keys())}"
-        )
+        raise ValueError(f"Nieznany profil prywatności: {profil}. Dostępne: {', '.join(mapa.keys())}")
     return mapa[profil]

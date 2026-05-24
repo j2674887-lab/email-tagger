@@ -43,9 +43,7 @@ class ClassificationCache:
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )"""
             )
-            self._conn.execute(
-                "CREATE INDEX IF NOT EXISTS idx_cache_created ON cache(created_at)"
-            )
+            self._conn.execute("CREATE INDEX IF NOT EXISTS idx_cache_created ON cache(created_at)")
             self._conn.commit()
         return self._conn
 
@@ -57,9 +55,7 @@ class ClassificationCache:
     def pobierz(self, payload: dict[str, Any]) -> Optional[dict[str, Any]]:
         """Próbuje pobrać wynik z cache."""
         k = self.klucz(payload)
-        row = self.conn.execute(
-            "SELECT wynik FROM cache WHERE klucz = ?", (k,)
-        ).fetchone()
+        row = self.conn.execute("SELECT wynik FROM cache WHERE klucz = ?", (k,)).fetchone()
         if row:
             logger.debug("Cache HIT: %s", k[:12])
             return json.loads(row[0])
@@ -92,9 +88,7 @@ class ClassificationCache:
         return {
             "sciezka": str(self.sciezka),
             "wpisy": total,
-            "rozmiar_mb": round(self.sciezka.stat().st_size / 1_000_000, 2)
-            if self.sciezka.exists()
-            else 0,
+            "rozmiar_mb": round(self.sciezka.stat().st_size / 1_000_000, 2) if self.sciezka.exists() else 0,
         }
 
     def zamknij(self) -> None:

@@ -77,6 +77,4 @@ def stworz_provider(
         )
         return OpenAIProvider(config)
 
-    raise ValueError(
-        f"Nieznany provider: {nazwa}. Dostępne: openai, local"
-    )
+    raise ValueError(f"Nieznany provider: {nazwa}. Dostępne: openai, local")

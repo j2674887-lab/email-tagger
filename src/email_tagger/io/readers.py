@@ -14,11 +14,20 @@ logger = logging.getLogger(__name__)
 # Oczekiwane kolumny — walidacja wejścia
 OCZEKIWANE_KOLUMNY = {
     "email",
-    "first_name", "last_name", "name",
-    "company", "position", "title",
-    "industry", "notes", "message",
-    "website", "linkedin",
-    "city", "country", "phone",
+    "first_name",
+    "last_name",
+    "name",
+    "company",
+    "position",
+    "title",
+    "industry",
+    "notes",
+    "message",
+    "website",
+    "linkedin",
+    "city",
+    "country",
+    "phone",
 }
 
 
@@ -67,17 +76,12 @@ def wczytaj_csv(sciezka: Path) -> tuple[pd.DataFrame, list[str]]:
                 df.rename(columns={alt: "email"}, inplace=True)
                 break
         else:
-            raise ValueError(
-                "Brak kolumny 'email' w CSV. "
-                "Dostępne kolumny: " + ", ".join(df.columns.tolist())
-            )
+            raise ValueError("Brak kolumny 'email' w CSV. Dostępne kolumny: " + ", ".join(df.columns.tolist()))
 
     # Ostrzeżenia o brakujących, ale opcjonalnych kolumnach
     brakujace = OCZEKIWANE_KOLUMNY - set(df.columns)
     if brakujace:
-        ostrzezenia.append(
-            f"Brak opcjonalnych kolumn: {', '.join(sorted(brakujace))}"
-        )
+        ostrzezenia.append(f"Brak opcjonalnych kolumn: {', '.join(sorted(brakujace))}")
 
     # Filtrowanie pustych emaili
     przed = len(df)

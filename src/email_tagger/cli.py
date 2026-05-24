@@ -65,6 +65,7 @@ def _ustaw_logowanie(debug: bool = False) -> None:
 # WALIDACJA WEJŚCIA
 # =========================================================================
 
+
 def _waliduj_csv(sciezka: Path) -> int:
     """Waliduje plik CSV — zwraca liczbę wierszy lub kończy program."""
     try:
@@ -85,6 +86,7 @@ def _waliduj_csv(sciezka: Path) -> int:
 # PODGLĄD KONTAKTÓW
 # =========================================================================
 
+
 def _pokaz_podglad(df, liczba: int = 3) -> None:
     """Pokazuje podgląd pierwszych N kontaktów."""
     console.print("\n[bold]📋 Podgląd danych (pierwsze {}):[/bold]".format(liczba))
@@ -100,6 +102,7 @@ def _pokaz_podglad(df, liczba: int = 3) -> None:
 # PROFIL PRYWATNOŚCI
 # =========================================================================
 
+
 def _pokaz_profil(profil: PrivacyProfile) -> None:
     """Wyświetla informacje o profilu prywatności."""
     opis = opis_profilu(profil)
@@ -109,6 +112,7 @@ def _pokaz_profil(profil: PrivacyProfile) -> None:
 # =========================================================================
 # GŁÓWNA KOMENDA: CLASSIFY
 # =========================================================================
+
 
 def komenda_classify(args: argparse.Namespace) -> None:
     """
@@ -127,11 +131,12 @@ def komenda_classify(args: argparse.Namespace) -> None:
 
     _ustaw_logowanie(debug)
 
-    console.print(Panel.fit(
-        "[bold]🧠 email-tagger v0.2.0[/bold]\n"
-        "AI Contact Classifier — enterprise-grade",
-        border_style="cyan",
-    ))
+    console.print(
+        Panel.fit(
+            "[bold]🧠 email-tagger v0.2.0[/bold]\nAI Contact Classifier — enterprise-grade",
+            border_style="cyan",
+        )
+    )
 
     # --- Krok 1: Wczytaj i waliduj CSV ---
     try:
@@ -168,19 +173,22 @@ def komenda_classify(args: argparse.Namespace) -> None:
 
     # --- Krok 4: Estymacja kosztu ---
     estymata = oszacuj_koszt(provider, len(df) - start_indeks, batch_size)
-    console.print(Panel(
-        f"Szacowany koszt: [bold]${estymata.estimated_cost_usd:.6f}[/bold]\n"
-        f"Tokeny input: ~{estymata.estimated_input_tokens:,}"
-        f" | output: ~{estymata.estimated_output_tokens:,}\n"
-        f"Batchy: {estymata.estimated_batches} (po {batch_size})",
-        title="💰 Kosztorys",
-        border_style="green",
-    ))
+    console.print(
+        Panel(
+            f"Szacowany koszt: [bold]${estymata.estimated_cost_usd:.6f}[/bold]\n"
+            f"Tokeny input: ~{estymata.estimated_input_tokens:,}"
+            f" | output: ~{estymata.estimated_output_tokens:,}\n"
+            f"Batchy: {estymata.estimated_batches} (po {batch_size})",
+            title="💰 Kosztorys",
+            border_style="green",
+        )
+    )
 
     # --- Krok 5: Budżet ---
     if budzet_max > 0 and estymata.estimated_cost_usd > budzet_max:
-        console.print(f"[red]❌ Szacowany koszt (${estymata.estimated_cost_usd:.4f}) "
-                      f"przekracza limit (${budzet_max:.2f})[/red]")
+        console.print(
+            f"[red]❌ Szacowany koszt (${estymata.estimated_cost_usd:.4f}) przekracza limit (${budzet_max:.2f})[/red]"
+        )
         sys.exit(1)
 
     # --- Krok 6: Potwierdzenie ---
@@ -221,9 +229,7 @@ def komenda_classify(args: argparse.Namespace) -> None:
     )
 
     with progress:
-        zadanie = progress.add_task(
-            "[cyan]Tagowanie kontaktów...", total=len(kontakty) - start_indeks
-        )
+        zadanie = progress.add_task("[cyan]Tagowanie kontaktów...", total=len(kontakty) - start_indeks)
 
         for idx in range(start_indeks, len(kontakty)):
             kontakt = kontakty[idx]
@@ -241,11 +247,13 @@ def komenda_classify(args: argparse.Namespace) -> None:
                     metrics.dodaj_blad()
                     bledy.append({"email": email, "blad": wynik.blad})
                 else:
-                    metrics.dodaj_wynik({
-                        "tag_branza": wynik.tag_branza,
-                        "tag_rola": wynik.tag_rola,
-                        "tag_intencja": wynik.tag_intencja,
-                    })
+                    metrics.dodaj_wynik(
+                        {
+                            "tag_branza": wynik.tag_branza,
+                            "tag_rola": wynik.tag_rola,
+                            "tag_intencja": wynik.tag_intencja,
+                        }
+                    )
 
             except Exception as e:
                 metrics.dodaj_blad()
@@ -298,6 +306,7 @@ def komenda_classify(args: argparse.Namespace) -> None:
 # POZOSTAŁE KOMENDY
 # =========================================================================
 
+
 def komenda_validate(args: argparse.Namespace) -> None:
     """Sprawdza poprawność CSV bez wysyłania do API."""
     sciezka = Path(args.input)
@@ -327,12 +336,14 @@ def komenda_sample(args: argparse.Namespace) -> None:
     console.print(f"\n[bold]🧪 Testowanie na {size} kontaktach...[/bold]")
 
     for idx, kontakt in enumerate(probka.to_dict("records")):
-        console.print(f"\n[cyan]{idx+1}. {kontakt.get('email', '?')}[/cyan]")
+        console.print(f"\n[cyan]{idx + 1}. {kontakt.get('email', '?')}[/cyan]")
         wynik = classifier.klasyfikuj(kontakt)
-        console.print(f"   Branża: [green]{wynik.tag_branza}[/green] "
-                      f"| Rola: [blue]{wynik.tag_rola}[/blue] "
-                      f"| Intencja: [yellow]{wynik.tag_intencja}[/yellow] "
-                      f"| Pewność: {wynik.tag_pewnosc:.2f}")
+        console.print(
+            f"   Branża: [green]{wynik.tag_branza}[/green] "
+            f"| Rola: [blue]{wynik.tag_rola}[/blue] "
+            f"| Intencja: [yellow]{wynik.tag_intencja}[/yellow] "
+            f"| Pewność: {wynik.tag_pewnosc:.2f}"
+        )
         if wynik.status == "error":
             console.print(f"   [red]Błąd: {wynik.blad}[/red]")
 
@@ -348,16 +359,18 @@ def komenda_estimate(args: argparse.Namespace) -> None:
     provider = stworz_provider("openai", model, profil)
     estymata = oszacuj_koszt(provider, liczba, batch_size)
 
-    console.print(Panel(
-        f"Kontakty: {estymata.total_records}\n"
-        f"Model: {estymata.model}\n"
-        f"Tokeny input: ~{estymata.estimated_input_tokens:,}\n"
-        f"Tokeny output: ~{estymata.estimated_output_tokens:,}\n"
-        f"Batchy: {estymata.estimated_batches} (po {batch_size})\n"
-        f"[bold]Szacowany koszt: ${estymata.estimated_cost_usd:.6f}[/bold]",
-        title="💰 Kosztorys",
-        border_style="green",
-    ))
+    console.print(
+        Panel(
+            f"Kontakty: {estymata.total_records}\n"
+            f"Model: {estymata.model}\n"
+            f"Tokeny input: ~{estymata.estimated_input_tokens:,}\n"
+            f"Tokeny output: ~{estymata.estimated_output_tokens:,}\n"
+            f"Batchy: {estymata.estimated_batches} (po {batch_size})\n"
+            f"[bold]Szacowany koszt: ${estymata.estimated_cost_usd:.6f}[/bold]",
+            title="💰 Kosztorys",
+            border_style="green",
+        )
+    )
 
 
 def komenda_cache(args: argparse.Namespace) -> None:
@@ -366,13 +379,13 @@ def komenda_cache(args: argparse.Namespace) -> None:
 
     if args.cache_action == "stats":
         stats = cache.statystyki()
-        console.print(Panel(
-            f"Ścieżka: {stats['sciezka']}\n"
-            f"Wpisy: {stats['wpisy']}\n"
-            f"Rozmiar: {stats['rozmiar_mb']} MB",
-            title="📦 Cache stats",
-            border_style="blue",
-        ))
+        console.print(
+            Panel(
+                f"Ścieżka: {stats['sciezka']}\nWpisy: {stats['wpisy']}\nRozmiar: {stats['rozmiar_mb']} MB",
+                title="📦 Cache stats",
+                border_style="blue",
+            )
+        )
     elif args.cache_action == "clear":
         cache.czysc_stare(dni=0)  # usuwa wszystko
         console.print("[green]✅ Cache wyczyszczony[/green]")
@@ -381,6 +394,7 @@ def komenda_cache(args: argparse.Namespace) -> None:
 # =========================================================================
 # PARSER ARGUMENTÓW
 # =========================================================================
+
 
 def _build_parser() -> argparse.ArgumentParser:
     """Buduje parser argumentów CLI z subkomendami."""
@@ -410,22 +424,28 @@ Przykłady:
     p_classify.add_argument("-b", "--batch", type=int, default=10, help="Rozmiar batcha")
     p_classify.add_argument("-m", "--model", default="gpt-4o-mini", help="Model AI")
     p_classify.add_argument(
-        "--provider", default="openai",
-        choices=["openai", "local"], help="Provider AI",
+        "--provider",
+        default="openai",
+        choices=["openai", "local"],
+        help="Provider AI",
     )
     p_classify.add_argument(
-        "--privacy", default="cloud-minimized",
+        "--privacy",
+        default="cloud-minimized",
         choices=["strict-local", "cloud-minimized", "enterprise"],
         help="Profil prywatności",
     )
     p_classify.add_argument(
-        "--budzet", type=float, default=0.0,
+        "--budzet",
+        type=float,
+        default=0.0,
         help="Max koszt w USD (0 = brak limitu)",
     )
     p_classify.add_argument("--resume", action="store_true", help="Wznów przerwany run")
     p_classify.add_argument("--no-cache", action="store_true", help="Wyłącz cache")
     p_classify.add_argument(
-        "--keep-checkpoint", action="store_true",
+        "--keep-checkpoint",
+        action="store_true",
         help="Nie usuwaj checkpointu po sukcesie",
     )
     p_classify.add_argument("-y", "--yes", action="store_true", help="Automatycznie potwierdź")
@@ -440,7 +460,8 @@ Przykłady:
     p_samp.add_argument("--size", type=int, default=5, help="Liczba kontaktów do testu")
     p_samp.add_argument("-m", "--model", default="gpt-4o-mini", help="Model AI")
     p_samp.add_argument(
-        "--privacy", default="cloud-minimized",
+        "--privacy",
+        default="cloud-minimized",
         choices=["strict-local", "cloud-minimized", "enterprise"],
         help="Profil prywatności",
     )
@@ -450,7 +471,8 @@ Przykłady:
     p_est.add_argument("-i", "--input", required=True, help="Ścieżka do CSV")
     p_est.add_argument("-m", "--model", default="gpt-4o-mini", help="Model AI")
     p_est.add_argument(
-        "--privacy", default="cloud-minimized",
+        "--privacy",
+        default="cloud-minimized",
         choices=["strict-local", "cloud-minimized", "enterprise"],
         help="Profil prywatności",
     )
@@ -466,6 +488,7 @@ Przykłady:
 # =========================================================================
 # ENTRYPOINT
 # =========================================================================
+
 
 def app() -> None:
     """Główny entrypoint CLI."""

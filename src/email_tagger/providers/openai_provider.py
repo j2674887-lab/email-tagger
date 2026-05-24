@@ -59,15 +59,11 @@ class OpenAIProvider(BaseProvider):
         try:
             from openai import OpenAI
         except ImportError:
-            raise ImportError(
-                "Brak biblioteki 'openai'. Zainstaluj: pip install email-tagger[openai]"
-            )
+            raise ImportError("Brak biblioteki 'openai'. Zainstaluj: pip install email-tagger[openai]")
 
         klucz = os.environ.get(self.config.api_key_env)
         if not klucz:
-            raise ValueError(
-                f"Brak klucza API. Ustaw zmienną środowiskową {self.config.api_key_env}"
-            )
+            raise ValueError(f"Brak klucza API. Ustaw zmienną środowiskową {self.config.api_key_env}")
 
         kwargs = {"api_key": klucz}
         if self.config.base_url:
@@ -98,7 +94,7 @@ class OpenAIProvider(BaseProvider):
             raw = odpowiedz.choices[0].message.content.strip()
 
             # Wyciągnięcie JSON-a z odpowiedzi (fallback)
-            match_json = re.search(r'\{.*\}', raw, re.DOTALL)
+            match_json = re.search(r"\{.*\}", raw, re.DOTALL)
             if not match_json:
                 logger.warning("Brak JSON w odpowiedzi API, raw=%s", raw[:100])
                 return TagResult()

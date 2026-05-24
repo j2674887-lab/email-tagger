@@ -61,7 +61,8 @@ class RunMetrics:
         return 0.0
 
     def dodaj_wynik(
-        self, tagi: dict[str, Any],
+        self,
+        tagi: dict[str, Any],
         koszt: float = 0.0,
         cache_hit: bool = False,
     ) -> None:

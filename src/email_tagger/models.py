@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field, field_validator
 # Taksonomia tagów — enums z pełną dokumentacją
 # =========================================================================
 
+
 class Branza(str, Enum):
     """Branża kontaktu — wybierz JEDNĄ najbardziej pasującą."""
 
@@ -66,6 +67,7 @@ class Intencja(str, Enum):
 # =========================================================================
 # Modele danych
 # =========================================================================
+
 
 class ContactRecord(BaseModel):
     """Pojedynczy kontakt z CSV — dane wejściowe przed przetworzeniem."""

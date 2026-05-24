@@ -83,8 +83,6 @@ def sprawdz_bezpieczenstwo(
         znalezione = wykryj_pii_w_tekscie(wartosc)
         for pii in znalezione:
             if pii["typ"] in ("pesel", "konto_bank", "karta_kredyt"):
-                ostrzezenia.append(
-                    f"Pole '{pole}' zawiera {pii['typ']}: {pii['wartosc'][:20]}..."
-                )
+                ostrzezenia.append(f"Pole '{pole}' zawiera {pii['typ']}: {pii['wartosc'][:20]}...")
 
     return ostrzezenia

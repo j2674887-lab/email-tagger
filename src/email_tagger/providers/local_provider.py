@@ -51,10 +51,7 @@ class LocalProvider(BaseProvider):
         try:
             from llama_cpp import Llama  # type: ignore[import-untyped]
         except ImportError:
-            raise ImportError(
-                "Brak biblioteki 'llama-cpp-python'. "
-                "Zainstaluj: pip install email-tagger[local]"
-            )
+            raise ImportError("Brak biblioteki 'llama-cpp-python'. Zainstaluj: pip install email-tagger[local]")
 
         sciezka = self.config.model
         self._model = Llama(
@@ -78,7 +75,7 @@ class LocalProvider(BaseProvider):
             )
             tekst = output["choices"][0]["text"].strip() + "}"
 
-            match_json = re.search(r'\{.*\}', tekst, re.DOTALL)
+            match_json = re.search(r"\{.*\}", tekst, re.DOTALL)
             if not match_json:
                 return TagResult()
 
